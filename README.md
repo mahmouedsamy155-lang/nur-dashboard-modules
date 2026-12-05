@@ -7,7 +7,7 @@ gold `#aa813c`, Arabic RTL, no build step.
 | Module | Folder | Status |
 | --- | --- | --- |
 | قارئ القرآن (Quran reader) | `quran-reader/` | ready |
-| التسميع + الآيات MP3 | `tasmi-audio/` | next |
+| التسميع + الآيات MP3 | `tasmi-audio/` | ready |
 | مصمم شهادة التقدير | `certificate/` | planned |
 | صانع فيديو MP4 | `video-maker/` | planned |
 | الألعاب | `games/` | planned |
@@ -56,3 +56,27 @@ surah index ships in `surahs.js`, so the picker and every surah already opened w
 
 Fonts: the demo loads Amiri Quran from Google Fonts. If the dashboard already ships an Arabic font,
 drop that link and set `.qr__text { font-family: ... }`.
+
+## tasmi-audio
+
+Recitation test recording plus per-ayah playback.
+
+```
+tasmi-audio/index.html          standalone demo page
+tasmi-audio/tasmi-audio.js      window.createTasmiTool(root, { surahs })
+tasmi-audio/tasmi-audio.css     all styles, scoped under .ts
+tasmi-audio/surahs.js           the 114-surah index (same file as the Quran reader's)
+```
+
+Tab 1, التسميع: pick surah and ayah range, type the student's name, record with the microphone
+(start / pause / end), tap «+ خطأ» at any mistake to drop a timestamped mark, then each take appears
+with its own player, its mistake chips (tap a chip to jump to that second) and a download button.
+
+Tab 2, الآيات MP3: pick surah and range, choose repeat per ayah (1-10) and speed (0.75-1.5×), then play.
+Each ayah plays from the Islamic Network CDN (Alafasy, 128kbps) and the grid highlights the ayah that
+is playing. Tapping any ayah number plays it.
+
+Notes: takes live in memory as Blob URLs, so download the ones you want to keep before reloading the
+page. Recording needs microphone permission and a secure context (https or localhost).
+
+Public methods: `showRecitation()`, `showAyatMp3()`, `playAyah(n)`, `stop()`.
