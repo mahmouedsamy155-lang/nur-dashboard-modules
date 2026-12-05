@@ -1,0 +1,58 @@
+# nur-dashboard-modules
+
+Standalone tool modules for **لوحة تحكم أكاديمية نور الدين**. Each folder is self-contained:
+copy the folder into the dashboard and mount it. Identity matches the app: off-white `#faf8f2`,
+gold `#aa813c`, Arabic RTL, no build step.
+
+| Module | Folder | Status |
+| --- | --- | --- |
+| قارئ القرآن (Quran reader) | `quran-reader/` | ready |
+| التسميع + الآيات MP3 | `tasmi-audio/` | next |
+| مصمم شهادة التقدير | `certificate/` | planned |
+| صانع فيديو MP4 | `video-maker/` | planned |
+| الألعاب | `games/` | planned |
+
+## How to mount a module
+
+Every module exposes one global factory and one CSS file, and touches nothing outside the element
+you hand it.
+
+```html
+<link rel="stylesheet" href="./quran-reader/quran-reader.css" />
+<script src="./quran-reader/surahs.js"></script>
+<script src="./quran-reader/quran-reader.js"></script>
+<div id="quran"></div>
+<script>
+  const reader = createQuranReader(document.getElementById('quran'))
+</script>
+```
+
+In a React/Vue app, call the factory inside `useEffect`/`onMounted` on a ref, and let the framework
+own the wrapper div. No npm install, no bundler config, no Tailwind changes.
+
+## quran-reader
+
+Uthmani text (Hafs, Tanzil via the AlQuran Cloud API), cached on the device after the first open.
+Full-surah recitation (Mishary Alafasy) from the Islamic Network CDN.
+
+Files:
+
+```
+quran-reader/index.html          standalone demo page, opens with no build step
+quran-reader/quran-reader.js     window.createQuranReader(root, options)
+quran-reader/quran-reader.css    all styles, scoped under .qr
+quran-reader/surahs.js           static index of the 114 surahs: window.QR_SURAHS
+quran-reader/surahs.json         the same index as JSON
+```
+
+Features: surah picker for all 114 surahs, previous/next surah, gold ayah-number badges, bismillah
+where it belongs, jump to mushaf page (1–604), full-surah recitation, font zoom 18–52px remembered
+on the device, and a pen layer for writing over the page while reciting.
+
+Public methods: `goToSurah(n)`, `goToPage(p)`, `togglePen()`, `clearPen()`.
+
+Offline: each surah's text is cached in `localStorage` as `qr:surah:<n>` after the first load, and the
+surah index ships in `surahs.js`, so the picker and every surah already opened work with no network.
+
+Fonts: the demo loads Amiri Quran from Google Fonts. If the dashboard already ships an Arabic font,
+drop that link and set `.qr__text { font-family: ... }`.
