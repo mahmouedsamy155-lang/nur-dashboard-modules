@@ -1,0 +1,57 @@
+/* موديول التسميع + الآيات MP3 — أكاديمية نور الدين
+   كل الأنماط محصورة تحت .ts */
+.ts{--ts-bg:#faf8f2;--ts-card:#fff;--ts-gold:#aa813c;--ts-gold2:#c9a15c;--ts-ink:#2b2620;--ts-muted:#8b8478;--ts-line:#e8e1d3;
+  font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ts-ink);background:var(--ts-bg);
+  padding:14px 12px 28px;border-radius:18px;direction:rtl;box-sizing:border-box}
+.ts *,.ts *::before,.ts *::after{box-sizing:border-box}
+.ts__head{display:flex;justify-content:center;margin-bottom:12px}
+.ts__tabs{display:inline-flex;background:#f1ece0;border:1px solid var(--ts-line);border-radius:999px;padding:3px;gap:2px}
+.ts__tab{border:0;background:transparent;color:var(--ts-muted);font:inherit;font-size:14px;font-weight:600;
+  padding:8px 18px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.ts__tab.is-on{background:var(--ts-card);color:var(--ts-gold);box-shadow:0 1px 3px rgba(43,38,32,.1)}
+.ts__pane.is-off{display:none}
+.ts__card{background:var(--ts-card);border:1px solid var(--ts-line);border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(43,38,32,.04);display:grid;gap:10px}
+.ts__row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ts__lbl{color:var(--ts-muted);font-size:13px}
+.ts__input,.ts__select{font:inherit;font-size:14px;color:var(--ts-ink);background:#fff;border:1px solid var(--ts-line);
+  border-radius:12px;padding:9px 11px;min-width:0;flex:1 1 120px;outline:none;transition:border-color .16s,box-shadow .16s}
+.ts__input:focus,.ts__select:focus{border-color:var(--ts-gold2);box-shadow:0 0 0 3px rgba(201,161,92,.16)}
+.ts__num{flex:0 0 74px;text-align:center}
+.ts__hint{color:var(--ts-muted);font-size:12.5px;line-height:1.7}
+.ts__ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:2px}
+.ts__btn{font:inherit;font-size:14px;font-weight:600;color:var(--ts-ink);background:#fff;border:1px solid var(--ts-line);
+  border-radius:12px;padding:9px 14px;cursor:pointer;transition:transform .14s,border-color .16s,background .16s,color .16s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ts__btn:hover:not(:disabled){border-color:var(--ts-gold2);color:var(--ts-gold)}
+.ts__btn:active:not(:disabled){transform:scale(.97)}
+.ts__btn:disabled{opacity:.42;cursor:not-allowed}
+.ts__btn--main{background:linear-gradient(145deg,#b98d45,#a07730);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(170,129,60,.22)}
+.ts__btn--main:hover:not(:disabled){color:#fff;filter:brightness(1.04)}
+.ts__btn--warn{color:#9a5a2a;border-color:#e6d3bd;background:#fdf6ec}
+.ts__btn--ghost{color:var(--ts-muted)}
+.ts__btn--sm{padding:6px 11px;font-size:13px;border-radius:10px}
+.ts__timer{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;color:var(--ts-gold);margin-inline-start:auto}
+.ts__meter{height:6px;background:#f1ece0;border-radius:999px;overflow:hidden}
+.ts__meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--ts-gold2),var(--ts-gold));transition:width .18s ease}
+.ts.is-rec .ts__meter i{animation:ts-pulse 1.1s ease-in-out infinite}
+@keyframes ts-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.ts__sub{font-size:13px;font-weight:700;color:var(--ts-gold);margin-top:4px}
+.ts__takes{display:grid;gap:8px}
+.ts__empty{color:var(--ts-muted);font-size:13px;padding:10px;border:1px dashed var(--ts-line);border-radius:12px;text-align:center}
+.ts__take{border:1px solid var(--ts-line);border-radius:14px;padding:10px;display:grid;gap:8px;background:#fffdf8}
+.ts__takemeta{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:13px}
+.ts__dim{color:var(--ts-muted);font-size:12.5px}
+.ts__badge{background:#fdf1e4;color:#9a5a2a;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700}
+.ts__audio{width:100%;height:36px}
+.ts__acts{display:flex;gap:8px}
+.ts__marks{display:flex;flex-wrap:wrap;gap:6px}
+.ts__mark{font:inherit;font-size:12px;color:#9a5a2a;background:#fdf1e4;border:1px solid #f0dcc6;border-radius:999px;padding:3px 10px;cursor:pointer}
+.ts__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;max-height:280px;overflow:auto;padding:2px}
+.ts__ay{font:inherit;font-size:13px;font-weight:600;color:var(--ts-ink);background:#fff;border:1px solid var(--ts-line);
+  border-radius:10px;padding:8px 0;cursor:pointer;transition:all .14s}
+.ts__ay:hover{border-color:var(--ts-gold2);color:var(--ts-gold)}
+.ts__ay.is-on{background:linear-gradient(145deg,#b98d45,#a07730);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(170,129,60,.24)}
+@media (max-width:420px){
+  .ts{padding:12px 10px 22px}
+  .ts__btn{padding:8px 12px;font-size:13.5px}
+  .ts__num{flex:0 0 62px}
+}
