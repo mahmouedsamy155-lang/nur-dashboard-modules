@@ -8,7 +8,7 @@ gold `#aa813c`, Arabic RTL, no build step.
 | --- | --- | --- |
 | قارئ القرآن (Quran reader) | `quran-reader/` | ready |
 | التسميع + الآيات MP3 | `tasmi-audio/` | ready |
-| مصمم شهادة التقدير | `certificate/` | planned |
+| مصمم شهادة التقدير | `certificate/` | ready |
 | صانع فيديو MP4 | `video-maker/` | planned |
 | الألعاب | `games/` | planned |
 
@@ -80,3 +80,21 @@ Notes: takes live in memory as Blob URLs, so download the ones you want to keep 
 page. Recording needs microphone permission and a secure context (https or localhost).
 
 Public methods: `showRecitation()`, `showAyatMp3()`, `playAyah(n)`, `stop()`.
+
+## certificate
+
+Certificate designer that prints and saves as an image from the same pixels.
+
+```
+certificate/index.html        standalone demo page
+certificate/certificate.js    window.createCertificate(root, options)
+certificate/certificate.css   styles + print rules, scoped under .cert
+```
+
+Fields: academy name, certificate title, student name, body text, teacher, date, and three frame themes
+(gold / light / dark). Everything redraws on the same 1600x1131 canvas (A4 landscape), so what you see
+is exactly what prints. «طباعة» opens the browser print dialog with a print stylesheet that puts only
+the certificate on the page, landscape, full bleed. «حفظ كصورة» downloads a PNG named after the student.
+
+Options: `academy`, `title`, `student`, `body`, `teacher`, `date`, `theme`.
+Public methods: `set({...})`, `toDataURL()`, `redraw()`, `print()`, `save()`.
