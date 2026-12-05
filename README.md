@@ -10,7 +10,7 @@ gold `#aa813c`, Arabic RTL, no build step.
 | التسميع + الآيات MP3 | `tasmi-audio/` | ready |
 | مصمم شهادة التقدير | `certificate/` | ready |
 | صانع فيديو MP4 | `video-maker/` | ready |
-| الألعاب | `games/` | planned |
+| الألعاب | `games/` | ready |
 
 ## How to mount a module
 
@@ -120,3 +120,21 @@ named after the source and the module says which format it produced. Vertical 10
 status and Reels.
 
 Options: `academy`. Methods: `preview()`, `render(i, t)`, `build()`, `start()`, `stop()`.
+
+## games
+
+Two games built from any surah's own text, fetched at runtime.
+
+```
+games/index.html        standalone demo page
+games/games.js          window.createGames(root, { surahs })
+games/games.css         styles, scoped under .gm
+games/surahs.js         the 114-surah index
+```
+
+- وصّل الآية: four ayahs are split in half; tap the first half on the right and its continuation on the
+  left. +10 for a match, -2 for a miss, with a timer and a score.
+- رتّب الآيات: four ayahs of the chosen surah are shuffled; tap them in the right order.
+
+Surah picker + «لعبة جديدة» reset. Defaults to سورة الضحى because its ayahs are long enough to split.
+Methods: `newGame()`, `setSurah(n)`, `score()`, `stop()`.
