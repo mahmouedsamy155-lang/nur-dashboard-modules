@@ -9,7 +9,7 @@ gold `#aa813c`, Arabic RTL, no build step.
 | قارئ القرآن (Quran reader) | `quran-reader/` | ready |
 | التسميع + الآيات MP3 | `tasmi-audio/` | ready |
 | مصمم شهادة التقدير | `certificate/` | ready |
-| صانع فيديو MP4 | `video-maker/` | planned |
+| صانع فيديو MP4 | `video-maker/` | ready |
 | الألعاب | `games/` | planned |
 
 ## How to mount a module
@@ -98,3 +98,25 @@ the certificate on the page, landscape, full bleed. «حفظ كصورة» downlo
 
 Options: `academy`, `title`, `student`, `body`, `teacher`, `date`, `theme`.
 Public methods: `set({...})`, `toDataURL()`, `redraw()`, `print()`, `save()`.
+
+## video-maker
+
+Records a vertical 1080x1920 video from a canvas, straight in the browser: no server, no ffmpeg.
+
+```
+video-maker/index.html        standalone demo page
+video-maker/video-maker.js    window.createVideoMaker(root, { surahs })
+video-maker/video-maker.css   styles, scoped under .vm
+video-maker/surahs.js         the 114-surah index
+```
+
+Two sources: an ayah range (text from AlQuran Cloud, cached) or a lesson text where each line becomes
+a slide. Pick the frame theme (gold / dark / paper) and seconds per slide, then «إنشاء الفيديو». The
+canvas is captured with MediaRecorder at 30fps, and when «إضافة التلاوة» is on the ayah's recitation
+is mixed in through WebAudio (Alafasy, everyayah.com, which sends CORS headers).
+
+Output: Chrome records `video/mp4` when it supports it, otherwise `video/webm`; the download button is
+named after the source and the module says which format it produced. Vertical 1080x1920 suits WhatsApp
+status and Reels.
+
+Options: `academy`. Methods: `preview()`, `render(i, t)`, `build()`, `start()`, `stop()`.
