@@ -1,0 +1,41 @@
+/* موديول شهادة التقدير — أكاديمية نور الدين (محصور تحت .cert) */
+.cert{--c-bg:#faf8f2;--c-card:#fff;--c-gold:#aa813c;--c-gold2:#c9a15c;--c-ink:#2b2620;--c-muted:#8b8478;--c-line:#e8e1d3;
+  font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--c-ink);direction:rtl;
+  display:grid;gap:16px;box-sizing:border-box}
+.cert *,.cert *::before,.cert *::after{box-sizing:border-box}
+.cert__form{background:var(--c-card);border:1px solid var(--c-line);border-radius:18px;padding:14px;display:grid;gap:10px;
+  box-shadow:0 1px 2px rgba(43,38,32,.04)}
+.cert__row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cert__field{display:grid;gap:5px;min-width:0}
+.cert__lbl{font-size:12.5px;color:var(--c-muted);font-weight:600}
+.cert__input{font:inherit;font-size:14px;color:var(--c-ink);background:#fff;border:1px solid var(--c-line);border-radius:12px;
+  padding:9px 11px;width:100%;outline:none;resize:vertical;transition:border-color .16s,box-shadow .16s}
+.cert__input:focus{border-color:var(--c-gold2);box-shadow:0 0 0 3px rgba(201,161,92,.16)}
+.cert__themes{display:flex;gap:8px}
+.cert__chip{font:inherit;font-size:13px;font-weight:600;color:var(--c-muted);background:#fff;border:1px solid var(--c-line);
+  border-radius:999px;padding:6px 16px;cursor:pointer;transition:all .16s}
+.cert__chip.is-on{background:linear-gradient(145deg,#b98d45,#a07730);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(170,129,60,.22)}
+.cert__actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cert__btn{font:inherit;font-size:14px;font-weight:600;color:var(--c-ink);background:#fff;border:1px solid var(--c-line);
+  border-radius:12px;padding:9px 16px;cursor:pointer;transition:transform .14s,border-color .16s,color .16s,background .16s}
+.cert__btn:hover{border-color:var(--c-gold2);color:var(--c-gold)}
+.cert__btn:active{transform:scale(.97)}
+.cert__btn--main{background:linear-gradient(145deg,#b98d45,#a07730);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(170,129,60,.22)}
+.cert__btn--main:hover{color:#fff;filter:brightness(1.04)}
+.cert__hint{font-size:12px;color:var(--c-muted);margin-inline-start:auto}
+.cert__stage{background:#f1ece0;border:1px solid var(--c-line);border-radius:18px;padding:10px;display:grid;place-items:center;overflow:auto}
+.cert__canvas{width:100%;max-width:1000px;height:auto;display:block;border-radius:10px;box-shadow:0 6px 24px rgba(43,38,32,.10);background:#fff}
+@media (max-width:520px){
+  .cert__row{grid-template-columns:1fr}
+  .cert__hint{margin-inline-start:0}
+}
+/* ---------- print: only the canvas, full page landscape ---------- */
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff !important;margin:0 !important;padding:0 !important}
+  body *{visibility:hidden !important}
+  .cert__stage,.cert__stage *{visibility:visible !important}
+  .cert__form,.cert__form *{display:none !important}
+  .cert__stage{position:absolute !important;inset:0 !important;background:#fff !important;border:0 !important;padding:0 !important;border-radius:0 !important;display:block !important;overflow:visible !important}
+  .cert__canvas{width:100vw !important;height:100vh !important;max-width:none !important;border-radius:0 !important;box-shadow:none !important;object-fit:contain}
+}
