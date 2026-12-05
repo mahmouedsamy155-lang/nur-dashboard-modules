@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>قارئ القرآن — أكاديمية نور الدين</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./quran-reader.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #faf8f2;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+      }
+      #quran {
+        width: 100%;
+        max-width: 64rem;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="quran"></div>
+    <script src="./surahs.js"></script>
+    <script src="./quran-reader.js"></script>
+    <script>
+      createQuranReader(document.getElementById('quran'), { surahs: window.QR_SURAHS })
+    </script>
+  </body>
+</html>
