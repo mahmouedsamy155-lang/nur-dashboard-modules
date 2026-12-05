@@ -1,0 +1,29 @@
+/* موديول الألعاب — أكاديمية نور الدين (محصور تحت .gm) */
+.gm{--g-bg:#faf8f2;--g-card:#fff;--g-gold:#aa813c;--g-gold2:#c9a15c;--g-ink:#2b2620;--g-muted:#8b8478;--g-line:#e8e1d3;
+  font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--g-ink);direction:rtl;display:grid;gap:12px;box-sizing:border-box}
+.gm *,.gm *::before,.gm *::after{box-sizing:border-box}
+.gm__head{display:flex;justify-content:center}
+.gm__tabs{display:inline-flex;background:#f1ece0;border:1px solid var(--g-line);border-radius:999px;padding:3px;gap:2px}
+.gm__tab{border:0;background:transparent;color:var(--g-muted);font:inherit;font-size:14px;font-weight:600;padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .18s}
+.gm__tab.is-on{background:var(--g-card);color:var(--g-gold);box-shadow:0 1px 3px rgba(43,38,32,.1)}
+.gm__bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--g-card);border:1px solid var(--g-line);border-radius:16px;padding:10px 12px}
+.gm__score{font-weight:700;color:var(--g-gold);font-size:14px}
+.gm__time{font-variant-numeric:tabular-nums;color:var(--g-muted);font-size:13.5px}
+.gm__select{font:inherit;font-size:13.5px;color:var(--g-ink);background:#fff;border:1px solid var(--g-line);border-radius:12px;padding:8px 10px;flex:1 1 150px;min-width:0}
+.gm__btn{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--g-line);border-radius:12px;padding:8px 14px;cursor:pointer;background:#fff;color:var(--g-ink);transition:all .16s}
+.gm__btn--main{background:linear-gradient(145deg,#b98d45,#a07730);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(170,129,60,.2)}
+.gm__btn--main:hover{filter:brightness(1.04);color:#fff}
+.gm__board{display:grid;gap:10px}
+.gm__board--match{grid-template-columns:1fr 1fr;align-items:start}
+.gm__col{display:grid;gap:10px}
+.gm__card{font:inherit;font-size:17px;line-height:1.9;font-weight:500;color:var(--g-ink);background:var(--g-card);border:1px solid var(--g-line);
+  border-radius:14px;padding:14px 12px;text-align:right;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s,background .2s,color .2s;
+  box-shadow:0 1px 2px rgba(43,38,32,.04);min-height:64px}
+.gm__card:hover{border-color:var(--g-gold2);transform:translateY(-1px);box-shadow:0 6px 18px rgba(170,129,60,.12)}
+.gm__card.is-pick{border-color:var(--g-gold);box-shadow:0 0 0 3px rgba(201,161,92,.2)}
+.gm__card.is-done{background:#f4efe2;border-color:#e2d6bd;color:var(--g-muted);cursor:default;opacity:.72}
+.gm__card.is-bad{animation:gm-shake .42s;border-color:#d8a37a;background:#fdf1e6}
+.gm__card--full{text-align:center;font-size:18px}
+@keyframes gm-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gm__msg{font-size:13px;color:var(--g-muted);text-align:center;line-height:1.8;padding:4px 6px}
+@media (max-width:420px){.gm__card{font-size:15.5px;padding:12px 10px}.gm__board--match{gap:8px}}
