@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الألعاب — أكاديمية نور الدين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./games.css">
+<style>body{margin:0;background:#f3efe6;padding:16px}</style>
+</head>
+<body>
+<div id="games"></div>
+<script src="./surahs.js"></script>
+<script src="./games.js"></script>
+<script>window.games = createGames(document.getElementById('games'), { surahs: window.QR_SURAHS })</script>
+</body>
+</html>
